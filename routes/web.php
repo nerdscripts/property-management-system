@@ -3,6 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\TenantController;
+use App\Http\Controllers\LeaseController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function(){ return view('welcome'); });
 Auth::routes(['verify' => true]);
@@ -16,5 +19,8 @@ Route::middleware(['auth','verified'])->group(function(){
     Route::post('/gdpr/erase', [App\Http\Controllers\GdprController::class,'erase'])->name('gdpr.erase');
     Route::middleware('2fa')->group(function(){
         Route::resource('properties', PropertyController::class);
+        Route::resource('tenants', TenantController::class);
+        Route::resource('leases', LeaseController::class);
+        Route::resource('payments', PaymentController::class);
     });
 });
